@@ -22,10 +22,16 @@ import java.util.List;
 import java.util.Optional;
 
 public class ItemPacketModifier implements PacketListener {
+    private final PacketEventsAPI<?> api;
+    private final PacketListenerCommon listener;
     private ItemModifier itemModifier;
     private ItemPacketModifier(PacketEventsAPI<?> api, PacketListenerPriority priority) {
-        EventManager events = api.getEventManager();
-        events.registerListener(this, priority);
+        this.api = api;
+        listener = api.getEventManager().registerListener(this, priority);
+    }
+
+    public void dispose() {
+        api.getEventManager().unregisterListener(listener);
     }
 
     public ItemModifier getItemModifier() {
