@@ -125,7 +125,6 @@ public class ItemPacketUtils {
     }
 
     public static Optional<NBTCompound> getCustomData(
-            @NotNull PacketWrapper<?> wrapper,
             @NotNull ItemStack itemStack
     ) {
         if (isUseComponent(itemStack)) {
